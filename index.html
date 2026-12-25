@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2027 සුබ නව වසරක් වේවා! | Asam's Book Shop & Printing</title>
+<meta property="og:title" content="🎆 2027 සුබ නව වසරක් වේවා!">
+<meta property="og:description" content="ඔයාට විශේෂ සුබ පැතුමක් ලැබිලා තියෙනවා. Open කරලා බලන්න! - Asam's Book Shop & Printing, බණ්ඩාරවෙල">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif}
+body{background:radial-gradient(circle at top,#1a0533,#050510 70%);color:#fff;min-height:100vh;overflow-x:hidden;text-align:center}
+#fw{position:fixed;inset:0;z-index:0}
+.wrap{position:relative;z-index:2;max-width:520px;margin:0 auto;padding:28px 18px 40px}
+.brand{background:linear-gradient(135deg,#ffcc00,#ff8800);color:#1a0533;font-weight:900;padding:10px 14px;border-radius:999px;font-size:15px;box-shadow:0 8px 30px rgba(255,170,0,.45)}
+.brand small{display:block;font-weight:700;font-size:12px}
+h1{font-size:52px;line-height:1.05;margin:26px 0 8px;background:linear-gradient(90deg,#ffe259,#ff7518,#ff2e93,#ffe259);-webkit-background-clip:text;color:transparent;animation:glow 2s infinite alternate}
+@keyframes glow{from{filter:drop-shadow(0 0 6px #ffcc00)}to{filter:drop-shadow(0 0 22px #ff2e93)}}
+.year{font-size:84px;font-weight:1000;letter-spacing:4px;text-shadow:0 0 30px #ffcc00}
+.from{font-size:20px;margin:14px 0;background:rgba(255,255,255,.12);backdrop-filter:blur(8px);padding:16px;border-radius:18px;border:1px solid rgba(255,255,255,.25)}
+.from b{color:#ffcc00;font-size:24px}
+.offer{background:#fff;color:#111;border-radius:18px;padding:16px;margin:18px 0;font-weight:800}
+.offer span{color:#e60023;font-size:22px}
+.card{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:20px;backdrop-filter:blur(10px)}
+input{width:100%;padding:15px;border:none;border-radius:12px;font-size:17px;text-align:center;outline:none;margin:10px 0}
+button{width:100%;padding:15px;border:none;border-radius:12px;font-size:17px;font-weight:900;cursor:pointer;margin-top:10px}
+.create{background:linear-gradient(135deg,#ffcc00,#ff6600);color:#111}
+.share{background:#25D366;color:#fff;display:none}
+.copy{background:#fff;color:#111;display:none}
+#link{word-break:break-all;font-size:13px;margin-top:12px;color:#ffe259;display:none}
+.footer{margin-top:22px;font-size:13px;opacity:.9}
+</style>
+</head>
+<body>
+<canvas id="fw"></canvas>
+<div class="wrap">
+  <div class="brand">📚 Asam's Book Shop & Printing<small>බණ්ඩාරවෙල | Bandarawela</small></div>
+  <div class="year">2027</div>
+  <h1>සුබ නව<br>වසරක් වේවා!</h1>
+  <p>🎆 Happy New Year 2027 🎇<br>සතුට, සෞඛ්‍යය, සාර්ථකත්වය පිරි වසරක් වේවා!</p>
+
+  <div class="from" id="fromBox" style="display:none">💌 මේ සුබ පැතුම ඔයාට එව්වේ<br><b id="fromName"></b></div>
+
+  <div class="offer">🎁 2027 NEW YEAR OFFER<br><span>School Items • Printing • Photocopy</span><br>Asam's Book Shop & Printing - බණ්ඩාරවෙල<br><small>අලුත් අවුරුද්දට අලුත් පොත්, අලුත් ආරම්භයක්!</small></div>
+
+  <div class="card">
+    <h3>✨ ඔයාගේ නමින් Wish එකක් හදන්න</h3>
+    <input id="name" placeholder="ඔයාගේ නම මෙතන type කරන්න">
+    <button class="create" onclick="createWish()">🎉 Create Wish</button>
+    <div id="link"></div>
+    <button class="share" id="shareBtn" onclick="shareWA()">💬 Share on WhatsApp</button>
+    <button class="copy" id="copyBtn" onclick="copyLink()">🔗 Copy Link</button>
+  </div>
+  <div class="footer">Powered by <b>Asam's Book Shop & Printing | බණ්ඩාරවෙල</b></div>
+</div>
+<script>
+let myLink='';
+const p=new URLSearchParams(location.search);
+const from=p.get('from');
+if(from){document.getElementById('fromBox').style.display='block';document.getElementById('fromName').textContent=decodeURIComponent(from);}
+function createWish(){
+  const n=document.getElementById('name').value.trim();
+  if(!n){alert('Machan, mulin nama type karanna 😊');return;}
+  myLink=location.origin+location.pathname+'?from='+encodeURIComponent(n);
+  if(location.protocol==='file:') myLink=location.href.split('?')[0]+'?from='+encodeURIComponent(n);
+  const l=document.getElementById('link');l.style.display='block';l.textContent=myLink;
+  document.getElementById('shareBtn').style.display='block';
+  document.getElementById('copyBtn').style.display='block';
+  burst();
+}
+function shareWA(){
+  const n=document.getElementById('name').value.trim();
+  const text=`🎆 *2027 සුබ නව වසරක් වේවා!* 🎇\n\n${n} ඔයාට විශේෂ සුබ පැතුමක් එවලා තියෙනවා 💌\nOpen කරලා බලන්න 👇\n${myLink}\n\n📚 Asam's Book Shop & Printing | බණ්ඩාරවෙල`;
+  window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank');
+}
+function copyLink(){navigator.clipboard.writeText(myLink);alert('Link eka copy una! ✅');}
+// Fireworks
+const c=document.getElementById('fw'),x=c.getContext('2d');let W,H,parts=[];
+function resize(){W=c.width=innerWidth;H=c.height=innerHeight}resize();addEventListener('resize',resize);
+function burst(){const cx=Math.random()*W,cy=Math.random()*H*.5+50,col=`hsl(${Math.random()*360},100%,65%)`;
+ for(let i=0;i<90;i++){const a=Math.random()*Math.PI*2,s=Math.random()*5+1;parts.push({x:cx,y:cy,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:70,col});}}
+setInterval(burst,700);burst();burst();
+(function loop(){x.fillStyle='rgba(5,5,16,.18)';x.fillRect(0,0,W,H);
+ parts=parts.filter(p=>p.life>0);parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.04;p.life--;x.fillStyle=p.col;x.beginPath();x.arc(p.x,p.y,2.2,0,7);x.fill();});
+ requestAnimationFrame(loop);})();
+</script>
+</body>
+</html>
